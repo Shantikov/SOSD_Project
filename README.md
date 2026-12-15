@@ -6,8 +6,8 @@ Windows x64에서 Visual Studio 2022 이상과 C++ 데스크톱 개발 도구 �
 - `Start_SOSD.cmd`: 정수를 입력하고 검색한다. 빈 줄을 입력하면 종료한다.
 - `Start_SOSD_Demo.cmd`: 미리 정한 키를 검색하고 결과가 예상값과 일치하는지 확인한다.
 
-실행 파일이 없는 첫 실행에는 Release/x64로 빌드한다. `build.cmd` 또는
-`SOSD_Project.sln`을 열어 직접 빌드할 수도 있다. 테스트는 빌드 후 `run-tests.cmd`로 실행한다.
+실행 파일이 없는 첫 실행에는 Release/x64로 빌드한다. `windows\build.cmd` 또는
+`windows/SOSD_Project.sln`을 열어 직접 빌드할 수도 있다. 테스트는 빌드 후 `windows\run-tests.cmd`로 실행한다.
 검색 결과는 0부터 세는 첫 번째 위치 또는 `NOT_FOUND`다.
 
 ## 데이터 파일과 검색
@@ -18,7 +18,7 @@ Windows x64에서 Visual Studio 2022 이상과 C++ 데스크톱 개발 도구 �
 제출용 1,000만 키 파일을 `data/books_10M_uint32`에 놓아 검색할 수도 있다.
 
 ```bat
-run-find.cmd 54
+windows\run-find.cmd 54
 bin\Release\SOSD.exe find data\books_200M_uint32 54 4096
 ```
 
@@ -26,7 +26,7 @@ bin\Release\SOSD.exe find data\books_200M_uint32 54 4096
 x64 Native Tools Command Prompt에서 콘솔 프로그램만 수동으로 빌드할 수도 있다.
 
 ```bat
-cl /utf-8 /std:c++17 /EHsc /O2 main.cpp BinarySearch.cpp BlockIndex.cpp SOSDReader.cpp /Fe:SOSD.exe
+cl /utf-8 /std:c++17 /EHsc /O2 src\main.cpp src\BinarySearch.cpp src\BlockIndex.cpp src\SOSDReader.cpp /Fe:SOSD.exe
 ```
 
 ## 성능 측정
@@ -36,7 +36,7 @@ cl /utf-8 /std:c++17 /EHsc /O2 main.cpp BinarySearch.cpp BlockIndex.cpp SOSDRead
 ```bat
 bin\Release\SOSD.exe bench data\books_200M_uint32 binary 1000
 bin\Release\SOSD.exe bench data\books_200M_uint32 block 4096 1000
-run-full-benchmark.cmd
+windows\run-full-benchmark.cmd
 ```
 
 마지막 인수는 적중 질의와 미적중 질의 각각의 수다. 프로그램은 고정된 난수 시드로
