@@ -1,0 +1,6 @@
+/bin/
+/obj/
+/.vs/
+*.user
+/data/books_*_uint32
+/results/reproduced/
