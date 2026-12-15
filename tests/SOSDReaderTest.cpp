@@ -1,8 +1,8 @@
 ﻿// 공용 판독 모듈(SOSDReader) 검증 프로그램 - 담당 1
 // 빌드(g++): tests 폴더에서
-//   g++ -std=c++17 -O2 -I.. SOSDReaderTest.cpp ../SOSDReader.cpp -o reader_test
+//   g++ -std=c++17 -O2 -I../src SOSDReaderTest.cpp ../src/SOSDReader.cpp -o reader_test
 // 빌드(Windows): VS 개발자 명령 프롬프트에서 tests 폴더로 이동한 뒤 실행
-//   cl /utf-8 /std:c++17 /EHsc /O2 /I.. SOSDReaderTest.cpp ..\SOSDReader.cpp /Fe:reader_test.exe
+//   cl /utf-8 /std:c++17 /EHsc /O2 /I..\src SOSDReaderTest.cpp ..\src\SOSDReader.cpp /Fe:reader_test.exe
 // small_test.bin, small_test_expected.txt 는 현재 폴더, tests/, ../tests/ 순서로 찾는다
 // (tests 폴더, 프로젝트 루트, Visual Studio 프로젝트 폴더 어디서 실행해도 된다).
 // 실제 SOSD 파일의 헤더 확인: reader_test <datafile_uint32>

@@ -1,13 +1,14 @@
 param(
-    [string]$Executable = (Join-Path $PSScriptRoot 'bin/Release/SOSD.exe'),
-    [string]$Dataset = (Join-Path $PSScriptRoot 'data/books_200M_uint32'),
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot 'results/reproduced'),
+    [string]$Executable = (Join-Path $PSScriptRoot '../bin/Release/SOSD.exe'),
+    [string]$Dataset = (Join-Path $PSScriptRoot '../data/books_200M_uint32'),
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot '../results/reproduced'),
     [int]$Repetitions = 5,
     [int[]]$QueriesPerKind = @(100, 1000, 10000),
     [int[]]$BlockSizes = @(1024, 4096, 16384, 65536)
 )
 
 $ErrorActionPreference = 'Stop'
+Import-Module (Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1')
 $invariant = [Globalization.CultureInfo]::InvariantCulture
 if ($Repetitions -lt 1) { throw 'Repetitions must be positive.' }
 $Executable = (Resolve-Path -LiteralPath $Executable).Path

@@ -1,0 +1,1 @@
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003"><ItemGroup><ClCompile Include="..\tests\BinarySearchTest.cpp" /><ClCompile Include="..\src\BinarySearch.cpp" /><ClCompile Include="..\src\SOSDReader.cpp" /></ItemGroup></Project>

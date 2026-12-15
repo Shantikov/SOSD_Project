@@ -1,7 +1,7 @@
 @echo off
 setlocal
 chcp 65001 >nul
-pushd "%~dp0" || exit /b 1
+pushd "%~dp0.." || exit /b 1
 if not exist "bin\Release\SOSD.exe" (
   echo bin\Release\SOSD.exe 파일을 찾을 수 없습니다. Release x64로 빌드해 주세요.
   popd

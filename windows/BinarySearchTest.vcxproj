@@ -19,10 +19,10 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
-    <OutDir>$(MSBuildThisFileDirectory)bin\$(Configuration)\</OutDir>
-    <IntDir>$(MSBuildThisFileDirectory)obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <OutDir>$(MSBuildThisFileDirectory)..\bin\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\obj\$(ProjectName)\$(Configuration)\</IntDir>
     <TargetName>BinarySearchTest</TargetName>
-    <LocalDebuggerWorkingDirectory>$(MSBuildThisFileDirectory)tests</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerWorkingDirectory>$(MSBuildThisFileDirectory)..\tests</LocalDebuggerWorkingDirectory>
     <LocalDebuggerCommandArguments></LocalDebuggerCommandArguments>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
@@ -31,7 +31,7 @@
       <WarningLevel>Level4</WarningLevel><TreatWarningAsError>true</TreatWarningAsError>
       <LanguageStandard>stdcpp17</LanguageStandard><ExceptionHandling>Sync</ExceptionHandling>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);$(MSBuildThisFileDirectory)tests;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\src;$(MSBuildThisFileDirectory)..\tests;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
@@ -43,18 +43,18 @@
     <Manifest><AdditionalManifestFiles>$(MSBuildThisFileDirectory)app.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles></Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="tests\BinarySearchTest.cpp" />
-    <ClCompile Include="BinarySearch.cpp" />
-    <ClCompile Include="SOSDReader.cpp" />
+    <ClCompile Include="..\tests\BinarySearchTest.cpp" />
+    <ClCompile Include="..\src\BinarySearch.cpp" />
+    <ClCompile Include="..\src\SOSDReader.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Benchmark.h" />
-    <ClInclude Include="BinarySearch.h" />
-    <ClInclude Include="BlockIndex.h" />
-    <ClInclude Include="MemoryLimit.h" />
-    <ClInclude Include="SearchInterface.h" />
-    <ClInclude Include="SOSDReader.h" />
-    <ClInclude Include="tests\TemporaryTestFiles.h" />
+    <ClInclude Include="..\src\Benchmark.h" />
+    <ClInclude Include="..\src\BinarySearch.h" />
+    <ClInclude Include="..\src\BlockIndex.h" />
+    <ClInclude Include="..\src\MemoryLimit.h" />
+    <ClInclude Include="..\src\SearchInterface.h" />
+    <ClInclude Include="..\src\SOSDReader.h" />
+    <ClInclude Include="..\tests\TemporaryTestFiles.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

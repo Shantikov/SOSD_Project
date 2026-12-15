@@ -5,8 +5,8 @@
     <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{D9A85E2E-B18D-557E-9F80-74F8F90528D8}</ProjectGuid>
-    <Keyword>Win32Proj</Keyword><RootNamespace>SOSDReaderTest</RootNamespace>
+    <ProjectGuid>{EEAE16C2-D8C4-5975-BD31-030B1A655AAA}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword><RootNamespace>SOSD</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -19,11 +19,11 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <PropertyGroup>
-    <OutDir>$(MSBuildThisFileDirectory)bin\$(Configuration)\</OutDir>
-    <IntDir>$(MSBuildThisFileDirectory)obj\$(ProjectName)\$(Configuration)\</IntDir>
-    <TargetName>SOSDReaderTest</TargetName>
-    <LocalDebuggerWorkingDirectory>$(MSBuildThisFileDirectory)tests</LocalDebuggerWorkingDirectory>
-    <LocalDebuggerCommandArguments></LocalDebuggerCommandArguments>
+    <OutDir>$(MSBuildThisFileDirectory)..\bin\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <TargetName>SOSD</TargetName>
+    <LocalDebuggerWorkingDirectory>$(MSBuildThisFileDirectory)..\</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommandArguments>find data\demo_uint32 54</LocalDebuggerCommandArguments>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemDefinitionGroup>
@@ -31,7 +31,7 @@
       <WarningLevel>Level4</WarningLevel><TreatWarningAsError>true</TreatWarningAsError>
       <LanguageStandard>stdcpp17</LanguageStandard><ExceptionHandling>Sync</ExceptionHandling>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);$(MSBuildThisFileDirectory)tests;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\src;$(MSBuildThisFileDirectory)..\tests;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
@@ -43,17 +43,18 @@
     <Manifest><AdditionalManifestFiles>$(MSBuildThisFileDirectory)app.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles></Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="tests\SOSDReaderTest.cpp" />
-    <ClCompile Include="SOSDReader.cpp" />
+    <ClCompile Include="..\src\main.cpp" />
+    <ClCompile Include="..\src\BinarySearch.cpp" />
+    <ClCompile Include="..\src\BlockIndex.cpp" />
+    <ClCompile Include="..\src\SOSDReader.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Benchmark.h" />
-    <ClInclude Include="BinarySearch.h" />
-    <ClInclude Include="BlockIndex.h" />
-    <ClInclude Include="MemoryLimit.h" />
-    <ClInclude Include="SearchInterface.h" />
-    <ClInclude Include="SOSDReader.h" />
-    <ClInclude Include="tests\TemporaryTestFiles.h" />
+    <ClInclude Include="..\src\Benchmark.h" />
+    <ClInclude Include="..\src\BinarySearch.h" />
+    <ClInclude Include="..\src\BlockIndex.h" />
+    <ClInclude Include="..\src\MemoryLimit.h" />
+    <ClInclude Include="..\src\SearchInterface.h" />
+    <ClInclude Include="..\src\SOSDReader.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

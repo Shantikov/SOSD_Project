@@ -1,13 +1,13 @@
 ﻿$ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 
-$executable = Join-Path $PSScriptRoot 'bin/Release/SOSD.exe'
-$dataset = Join-Path $PSScriptRoot 'data/books_200M_uint32'
+$executable = Join-Path $PSScriptRoot '../bin/Release/SOSD.exe'
+$dataset = Join-Path $PSScriptRoot '../data/books_200M_uint32'
 if (!(Test-Path -LiteralPath $dataset -PathType Leaf)) {
-    $dataset = Join-Path $PSScriptRoot 'data/books_10M_uint32'
+    $dataset = Join-Path $PSScriptRoot '../data/books_10M_uint32'
 }
 if (!(Test-Path -LiteralPath $dataset -PathType Leaf)) {
-    $dataset = Join-Path $PSScriptRoot 'data/demo_uint32'
+    $dataset = Join-Path $PSScriptRoot '../data/demo_uint32'
 }
 
 if (!(Test-Path -LiteralPath $executable -PathType Leaf)) {
