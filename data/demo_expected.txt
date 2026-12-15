@@ -1,0 +1,8 @@
+# First 4,096 keys from books_200M_uint32. First positions, 0-based.
+# key expected
+0 0
+2 1
+54 20
+4096 1756
+1 NOT_FOUND
+10 NOT_FOUND
